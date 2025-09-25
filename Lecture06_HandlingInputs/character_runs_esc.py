@@ -49,7 +49,7 @@ while running:
     x += dir * 5
     delay(0.05)
 
-
+#집가서 하기
 
 
 close_canvas()
