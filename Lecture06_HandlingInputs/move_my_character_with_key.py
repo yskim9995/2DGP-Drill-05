@@ -60,5 +60,5 @@ while running:
     elif y < 30:
         y = 30
     delay(0.05)
-
+#끝!!
 close_canvas()
