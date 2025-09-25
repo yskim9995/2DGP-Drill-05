@@ -1,7 +1,7 @@
 from pico2d import *
 
 open_canvas()
-grass = load_image('grass.png')
+grass = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
 running = True
@@ -43,7 +43,7 @@ def handle_events():
 
 while running:
     clear_canvas()
-    grass.draw(400, 30)
+    grass.draw(400, 500)
 
     character.clip_draw(frame * 100, height_y, 100, 100, x, y)
     update_canvas()
