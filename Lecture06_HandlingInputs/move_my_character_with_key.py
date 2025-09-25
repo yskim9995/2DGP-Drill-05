@@ -36,6 +36,10 @@ def handle_events():
                 dirX = 0
             elif event.key == SDLK_LEFT and dirX == -1:
                 dirX = 0
+            elif event.key == SDLK_UP and dirY == 1:
+                dirY = 0
+            elif event.key == SDLK_DOWN and dirY == -1:
+                dirY = 0
 
 while running:
     clear_canvas()
