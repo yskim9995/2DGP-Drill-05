@@ -20,18 +20,16 @@ def handle_events():
             running = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
-                dir+=1
+                dir =1
             elif event.key == SDLK_LEFT:
-                dir -= 1
+                dir = -1
             elif event.key == SDLK_ESCAPE:
                 running = False
         elif event.key == SDLK_UP:
             if event.key == SDLK_RIGHT:
-                dir -=1
+                dir =-1
             elif event.key == SDLK_LEFT:
-                dir +=1
-
-
+                dir =1
 running = True
 x = 800 // 2
 dir = 0
