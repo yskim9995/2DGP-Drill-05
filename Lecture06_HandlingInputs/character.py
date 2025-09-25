@@ -5,7 +5,7 @@ from pico2d import *
 
 
 
-# whsskvlrhsgksp 시발
+
 spriteimage = load_image('characterng')
 
 if __name__ == '__main__':
