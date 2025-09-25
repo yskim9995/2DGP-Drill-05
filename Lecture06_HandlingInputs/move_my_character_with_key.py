@@ -7,36 +7,43 @@ character = load_image('animation_sheet.png')
 running = True
 x = 800 // 2
 y = 90
-dir = 0
+dirX = 0
+dirY = 0
 frame = 0
 
+height_y = 200
 def handle_events():
-    global running, dir
+    global running, dirX,height_y
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
             running = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
-                dir = 1
+                height_y = 300
+                dirX = 1
             elif event.key == SDLK_LEFT:
-                dir = -1
+                height_y = 200
+            elif event.key == SDLK_UP:
+                dirX = -1
             elif event.key == SDLK_ESCAPE:
                 running = False
         elif event.type == SDL_KEYUP:
-            if event.key == SDLK_RIGHT and dir == 1:
-                dir = 0
-            elif event.key == SDLK_LEFT and dir == -1:
-                dir = 0
+            if event.key == SDLK_RIGHT and dirX == 1:
+                dirX = 0
+            elif event.key == SDLK_LEFT and dirX == -1:
+                dirX = 0
 
 while running:
     clear_canvas()
     grass.draw(400, 30)
-    character.clip_draw(frame * 100, 0, 100, 100, x, y)
+
+    character.clip_draw(frame * 100, height_y, 100, 100, x, y)
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += dir * 5
+    x += dirX * 5
+    y += dirY * 5
     delay(0.05)
 
 close_canvas()
