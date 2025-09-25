@@ -13,19 +13,22 @@ frame = 0
 
 height_y = 200
 def handle_events():
-    global running, dirX,height_y
+    global running, dirX,height_y,dirY
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
             running = False
         elif event.type == SDL_KEYDOWN:
-            if event.key == SDLK_RIGHT:
+            if event.key == SDLK_RIGHT: # 오른쪽
                 height_y = 300
                 dirX = 1
-            elif event.key == SDLK_LEFT:
+            elif event.key == SDLK_LEFT: #왼쪽
                 height_y = 200
-            elif event.key == SDLK_UP:
                 dirX = -1
+            elif event.key == SDLK_UP: # 위
+                dirY = 1
+            elif event.key == SDLK_DOWN:  #  아래
+                dirY = -1
             elif event.key == SDLK_ESCAPE:
                 running = False
         elif event.type == SDL_KEYUP:
