@@ -50,12 +50,15 @@ while running:
     handle_events()
     frame = (frame + 1) % 8
     x += dirX * 5
+    y += dirY * 5
     if x > 780:
         x = 780
     elif x < 10:
         x = 10
-
-    y += dirY * 5
+    if y > 570:
+        y = 570
+    elif y < 30:
+        y = 30
     delay(0.05)
 
 close_canvas()
